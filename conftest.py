@@ -27,6 +27,7 @@ def driver(request):
 #---------------------------------------------
 
     browser = request.config.getoption("--browser")
+    #reads browser value from command line argument passed while executing pytest command
     # browser = read_config("EXECUTION", "BROWSER") 
     # #reads browser value from config.ini file
     if browser.lower() == "chrome":
@@ -60,7 +61,27 @@ def pytest_addoption(parser):
         help="Browser name")
 
 
+'''
+headless = read_config("EXECUTION", "HEADLESS").strip().lower() in ("true", "1", "yes")
 
+if browser.lower() == "chrome":
+    opts = webdriver.ChromeOptions()
+    if headless:
+        opts.add_argument("--headless=new")
+    driver = webdriver.Chrome(options=opts)
+
+elif browser.lower() == "firefox":
+    opts = webdriver.FirefoxOptions()
+    if headless:
+        opts.headless = True
+    driver = webdriver.Firefox(options=opts)
+
+elif browser.lower() == "edge":
+    opts = webdriver.EdgeOptions()
+    if headless:
+        opts.add_argument("--headless=new")
+    driver = webdriver.Edge(options=opts)
+'''
 
   
 
